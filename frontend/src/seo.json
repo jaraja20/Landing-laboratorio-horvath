@@ -1,0 +1,38 @@
+{
+  "site": "https://horvathcare.com",
+  "image": "/assets/img/og-horvath.jpg",
+  "routes": {
+    "/": {
+      "title": "Laboratorios Horvath y Health Center | Análisis y consultas en Asunción",
+      "description": "Laboratorios Horvath y Horvath Health Center: análisis clínicos y consultas médicas en un solo lugar, en Asunción. Laboratorio Nivel 3, Alta Complejidad."
+    },
+    "/health-center": {
+      "title": "Horvath Health Center: consultas médicas | Laboratorios Horvath",
+      "description": "Horvath Health Center de Laboratorios Horvath: medicina general y laboral, cardiología, pediatría, nutrición y más. Agendá tu consulta en Asunción."
+    },
+    "/pacientes": {
+      "title": "Análisis clínicos y chequeos | Laboratorios Horvath y Health Center",
+      "description": "Perfiles, chequeos y estudios especializados en Laboratorios Horvath, Asunción. Pedí tu presupuesto por WhatsApp o consultá en nuestro Health Center."
+    },
+    "/empresas": {
+      "title": "Salud laboral para empresas | Laboratorios Horvath y Health Center",
+      "description": "Exámenes ocupacionales y operativos in company de Laboratorios Horvath y Health Center para empresas de Asunción, Gran Asunción e interior."
+    },
+    "/advanced-science-hub": {
+      "title": "Advanced Science Hub | Laboratorios Horvath y Health Center",
+      "description": "Investigación, consultoría e innovación diagnóstica de Laboratorios Horvath y Health Center en Paraguay."
+    },
+    "/convenios": {
+      "title": "Convenios y seguros médicos | Laboratorios Horvath y Health Center",
+      "description": "Medicinas prepagas, seguros e instituciones que trabajan con Laboratorios Horvath y Health Center en Asunción."
+    },
+    "/nosotros": {
+      "title": "Nuestra historia desde 1983 | Laboratorios Horvath y Health Center",
+      "description": "Más de 40 años de ciencia y atención humana: conocé la historia y el equipo de Laboratorios Horvath y Health Center."
+    },
+    "/contacto": {
+      "title": "Contacto y dirección | Laboratorios Horvath y Health Center",
+      "description": "Laboratorios Horvath y Health Center: Av. Aviadores del Chaco 2530 casi San Blas, Asunción. Teléfono (021) 204 009 y WhatsApp."
+    }
+  }
+}

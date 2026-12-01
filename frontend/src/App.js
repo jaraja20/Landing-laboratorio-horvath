@@ -2,6 +2,7 @@ import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
+import HealthCenter from "./pages/HealthCenter";
 import Pacientes from "./pages/Pacientes";
 import Empresas from "./pages/Empresas";
 import AdvancedScienceHub from "./pages/AdvancedScienceHub";
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/pacientes" element={<Pacientes />} />
         <Route path="/personas" element={<Navigate to="/pacientes" replace />} />
+        <Route path="/health-center" element={<HealthCenter />} />
         <Route path="/empresas" element={<Empresas />} />
         <Route path="/advanced-science-hub" element={<AdvancedScienceHub />} />
         <Route path="/convenios" element={<Convenios />} />

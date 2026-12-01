@@ -4,11 +4,17 @@ export const WA_NUMBER = "595984736008";
 export const PHONE_TEL = "+59521204009";
 export const PHONE_DISPLAY = "(021) 204 009";
 export const WHATSAPP_DISPLAY = "+595 984 736 008";
+export const LAB_DISPLAY = "0984 736 008";
+// WhatsApp de consultas médicas (Horvath Health Center)
+export const CONSULTAS_DISPLAY = "0981 577 626";
+export const CONSULTAS_WA = "https://wa.me/595981577626";
 // NOTA: correo pendiente de confirmar con el cliente (placeholder).
 export const CONTACT_EMAIL = "info@laboratoriohorvath.com";
-export const ADDRESS = "Av. Aviadores del Chaco N° 2530, Asunción, Paraguay";
+export const ADDRESS = "Av. Aviadores del Chaco 2530 casi San Blas, Asunción";
 export const MAPS_EMBED =
   "https://www.google.com/maps?q=Av.+Aviadores+del+Chaco+2530,+Asunci%C3%B3n,+Paraguay&output=embed";
+export const MAPS_OPEN =
+  "https://www.google.com/maps/search/?api=1&query=Av.+Aviadores+del+Chaco+2530,+Asunci%C3%B3n,+Paraguay";
 export const MAPS_DIR =
   "https://www.google.com/maps/dir/?api=1&destination=Av.+Aviadores+del+Chaco+2530,+Asunci%C3%B3n,+Paraguay";
 
@@ -22,6 +28,7 @@ export const MENU_PDF = { es: "/assets/menus/menu-es.pdf", en: "/assets/menus/me
 export const NAV_LINKS = [
   { to: "/", key: "inicio", primary: true },
   { to: "/pacientes", key: "pacientes", primary: true },
+  { to: "/health-center", key: "healthCenter", primary: true },
   { to: "/empresas", key: "empresas", primary: true },
   { to: "/advanced-science-hub", key: "ash", primary: false },
   { to: "/convenios", key: "convenios", primary: false },
@@ -37,6 +44,16 @@ export const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=Laboratorios+
 
 // Imagen de la fachada (instalaciones) para el bloque "Nuestra historia"
 export const HISTORY_IMG = "/assets/img/horvath-health-center.jpg";
+
+// Foto que acompaña la frase de marca
+export const BRAND_IMG = "/assets/img/entender-resultados.jpg";
+
+// Certificaciones (public/assets/img/certificados). El orden coincide con t.certs.items
+export const CERT_IMAGES = [
+  "/assets/img/certificados/laboratorio-nivel-3.jpg",
+  "/assets/img/certificados/consultorio-health-center.jpg",
+  "/assets/img/certificados/registro-superintendencia.jpg",
+];
 
 // Íconos 3D de principios (PNG transparente, auto-alojados)
 export const PRINCIPLE_ICONS = {
@@ -82,8 +99,9 @@ export const ALIANZA_LOGOS = Array.from(
 
 export const waLink = (text) =>
   `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-// Enlace directo al chat de WhatsApp, sin mensaje predeterminado
-export const WA_PLAIN = `https://wa.me/${WA_NUMBER}`;
+// WhatsApp de turnos del Health Center, con mensaje para que la secretaría sepa de dónde viene
+export const consultasLink = (text) =>
+  `${CONSULTAS_WA}?text=${encodeURIComponent(text)}`;
 
 // Opiniones reales de pacientes (Google, Instagram y WhatsApp)
 export const TESTIMONIALS = [

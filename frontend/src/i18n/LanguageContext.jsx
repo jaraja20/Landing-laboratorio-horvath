@@ -1,15 +1,20 @@
-import React, { createContext, useContext, useState, useCallback, useMemo } from "react";
+import React, { createContext, useContext, useState, useCallback, useMemo, useEffect } from "react";
 import { translations } from "./translations";
 
 const LanguageContext = createContext(null);
 
-const getInitial = () => {
-  const saved = typeof window !== "undefined" && window.localStorage.getItem("horvath_lang");
-  return saved === "en" || saved === "es" ? saved : "es";
-};
-
 export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState(getInitial);
+  // Siempre se arranca en español para coincidir con el HTML generado en el build
+  const [lang, setLangState] = useState("es");
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("horvath_lang") === "en") {
+        setLangState("en");
+        document.documentElement.lang = "en";
+      }
+    } catch (e) {}
+  }, []);
 
   const setLang = useCallback((l) => {
     setLangState(l);

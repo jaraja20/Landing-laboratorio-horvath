@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { IconFacebook, IconInstagram } from "./icons";
 import Logo from "./Logo";
-import { PHONE_TEL, PHONE_DISPLAY, WHATSAPP_DISPLAY, WA_NUMBER, FACEBOOK_URL, INSTAGRAM_URL, ADDRESS, NAV_LINKS } from "../data";
+import { PHONE_TEL, PHONE_DISPLAY, LAB_DISPLAY, CONSULTAS_DISPLAY, consultasLink, waLink, FACEBOOK_URL, INSTAGRAM_URL, ADDRESS, NAV_LINKS } from "../data";
 import { useLang } from "../i18n/LanguageContext";
 
 export default function Footer() {
@@ -34,8 +34,9 @@ export default function Footer() {
             <h4>{t.footer.contactTitle}</h4>
             <ul>
               <li><p>{ADDRESS}</p></li>
-              <li><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></li>
-              <li><a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></li>
+              <li><a href={`tel:${PHONE_TEL}`}>{`${t.footer.phone}: ${PHONE_DISPLAY}`}</a></li>
+              <li><a href={waLink(t.wa.general)} target="_blank" rel="noopener noreferrer" data-testid="footer-wa-lab">{`${t.footer.lab}: ${LAB_DISPLAY}`}</a></li>
+              <li><a href={consultasLink(t.wa.turno)} target="_blank" rel="noopener noreferrer" data-testid="footer-wa-consultas">{`${t.footer.consults}: ${CONSULTAS_DISPLAY}`}</a></li>
               <li><p>{hoursLine}</p></li>
             </ul>
           </div>

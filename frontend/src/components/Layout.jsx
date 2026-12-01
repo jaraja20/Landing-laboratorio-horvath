@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import BackToTop from "./BackToTop";
 import { useLang } from "../i18n/LanguageContext";
+import seo from "../seo.json";
 
 // Header scroll state — attached once
 function useHeaderScroll() {
@@ -70,6 +71,14 @@ export default function Layout() {
   useScrollAnimations(`${location.pathname}-${lang}`);
 
   useEffect(() => { document.documentElement.classList.add("js"); }, []);
+  // Título y descripción de cada vista al navegar sin recargar
+  useEffect(() => {
+    const path = location.pathname.replace(/\/+$/, "") || "/";
+    const meta = seo.routes[path] || seo.routes["/"];
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", seo.site + (seo.routes[path] ? path : "/"));
+  }, [location.pathname]);
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" }); }, [location.pathname]);
   useEffect(() => { document.body.style.overflow = menuOpen ? "hidden" : ""; }, [menuOpen]);
 

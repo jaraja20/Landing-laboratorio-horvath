@@ -3,9 +3,13 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import PageFade from "../components/PageFade";
 import Testimonials from "../components/Testimonials";
+import HealthCenter from "../components/HealthCenter";
+import Certificaciones from "../components/Certificaciones";
+import BrandPhrase from "../components/BrandPhrase";
 import { ICON_MAP } from "../components/iconMap";
-import { IconUser, IconBuilding, IconArrowRight, IconLayers, IconShield, IconSparkle, IconWhatsApp } from "../components/icons";
-import { WA_PLAIN, HERO_BG, HISTORY_IMG, ADDRESS } from "../data";
+import { WHY_ICONS } from "../components/whyIcons";
+import { IconUser, IconBuilding, IconCalendar, IconArrowRight, IconLayers, IconShield, IconSparkle, IconWhatsApp } from "../components/icons";
+import { waLink, consultasLink, HERO_BG, HISTORY_IMG, ADDRESS } from "../data";
 import { useLang } from "../i18n/LanguageContext";
 
 const stagger = { show: { transition: { staggerChildren: 0.12 } } };
@@ -29,25 +33,40 @@ export default function Home() {
             <motion.span variants={item} className="hero-divider" />
 
             <motion.div variants={item} className="hero-ctas">
-              <Link to="/pacientes" className="hero-pill primary" data-testid="hero-persona">
-                <span className="hero-pill-ico"><IconUser /></span>
-                <span className="hero-pill-label">{t.paths.persona.title}</span>
+              <div className="hero-pill light split">
+                <Link to="/pacientes" className="hp-main" data-testid="hero-persona">
+                  <span className="hero-pill-ico"><IconUser /></span>
+                  <span className="hero-pill-label">{t.hero.lab.title}<small>{t.hero.lab.desc}</small></span>
+                  <IconArrowRight />
+                </Link>
+                <a href={waLink(t.wa.general)} target="_blank" rel="noopener noreferrer" className="hp-wa" aria-label={t.hero.lab.wa} title={t.hero.lab.wa} data-testid="hero-lab-wa">
+                  <IconWhatsApp />
+                </a>
+              </div>
+              <a href={consultasLink(t.wa.turno)} target="_blank" rel="noopener noreferrer" className="hero-pill primary" data-testid="hero-turno">
+                <span className="hero-pill-ico"><IconCalendar /></span>
+                <span className="hero-pill-label">{t.hero.turno.title}<small>{t.hero.turno.desc}</small></span>
                 <IconArrowRight />
-              </Link>
-              <Link to="/empresas" className="hero-pill light" data-testid="hero-empresa">
-                <span className="hero-pill-ico"><IconBuilding /></span>
-                <span className="hero-pill-label">{t.paths.empresa.title}</span>
-                <IconArrowRight />
-              </Link>
+              </a>
+              <div className="hero-pill light split">
+                <Link to="/empresas" className="hp-main" data-testid="hero-empresa">
+                  <span className="hero-pill-ico"><IconBuilding /></span>
+                  <span className="hero-pill-label">{t.hero.laboral.title}<small>{t.hero.laboral.desc}</small></span>
+                  <IconArrowRight />
+                </Link>
+                <a href={waLink(t.wa.asesor)} target="_blank" rel="noopener noreferrer" className="hp-wa" aria-label={t.hero.laboral.wa} title={t.hero.laboral.wa} data-testid="hero-laboral-wa">
+                  <IconWhatsApp />
+                </a>
+              </div>
             </motion.div>
-
-            <motion.p variants={item} className="hero-tagline">{t.hero.tagline}</motion.p>
 
             <motion.div variants={item} className="hero-trust">
               {t.hero.trust.map((tx, i) => (
                 <span key={i}>{trustIcons[i]} {tx}</span>
               ))}
             </motion.div>
+
+            <motion.p variants={item} className="hero-tagline">{t.hero.tagline}</motion.p>
           </motion.div>
         </div>
         <div className="scroll-cue"><span>{t.hero.scroll}</span><span className="dot-track" /></div>
@@ -77,6 +96,9 @@ export default function Home() {
         </div>
       </section>
 
+      <BrandPhrase />
+      <HealthCenter home />
+
       {/* ¿POR QUÉ HORVATH? */}
       <section className="why-horvath section-pad" data-testid="why-horvath">
         <div className="container">
@@ -86,20 +108,20 @@ export default function Home() {
             <p>{t.porQue.sub}</p>
           </div>
           <div className="why-grid reveal-stagger reveal">
-            {t.porQue.cards.map((c) => {
-              const Ico = ICON_MAP[c.icon];
-              return (
-                <div className="why-card" key={c.label}>
-                  {Ico && <span className="why-icon"><Ico /></span>}
-                  <span className="why-num">{c.num}</span>
-                  <strong>{c.label}</strong>
-                  <p>{c.text}</p>
-                </div>
-              );
-            })}
+            {t.porQue.cards.map((c) => (
+              <div className="why-card" key={c.label}>
+                <span className="why-icon">{WHY_ICONS[c.icon]}</span>
+                <span className="why-num">{c.num}</span>
+                <strong>{c.label}</strong>
+                <p>{c.text}</p>
+                <span className="why-mark" aria-hidden="true">{WHY_ICONS[c.icon]}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
+
+      <Certificaciones />
 
       {/* OPINIONES */}
       <Testimonials />
@@ -133,7 +155,7 @@ export default function Home() {
             <p>{t.homeContact.sub}</p>
           </div>
           <div className="home-contact-actions reveal" style={{ flexDirection: "column", alignItems: "center", gap: "14px" }}>
-            <a href={WA_PLAIN} target="_blank" rel="noopener noreferrer" className="btn btn-cyan" data-testid="home-wa-btn"><IconWhatsApp /> {t.cta.whatsapp}</a>
+            <a href={waLink(t.wa.general)} target="_blank" rel="noopener noreferrer" className="btn btn-cyan" data-testid="home-wa-btn"><IconWhatsApp /> {t.cta.whatsapp}</a>
             <Link to="/contacto" className="segment-link" data-testid="home-contact-btn">{t.cta.contactUs}</Link>
           </div>
         </div>

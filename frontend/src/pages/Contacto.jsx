@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import PageFade from "../components/PageFade";
 import { IconPhone, IconWhatsApp, IconMapPin, IconMail, IconCheck, IconClock, IconArrowUpRight } from "../components/icons";
-import { PHONE_TEL, PHONE_DISPLAY, WHATSAPP_DISPLAY, MAPS_DIR, MAPS_EMBED, ADDRESS, CONTACT_EMAIL, waLink, HERO_BG } from "../data";
+import { PHONE_TEL, PHONE_DISPLAY, WHATSAPP_DISPLAY, MAPS_DIR, MAPS_OPEN, MAPS_EMBED, ADDRESS, CONTACT_EMAIL, waLink, HERO_BG } from "../data";
 import { useLang } from "../i18n/LanguageContext";
 
 const BACKEND = process.env.REACT_APP_BACKEND_URL;
@@ -18,8 +18,8 @@ export default function Contacto() {
 
   const buildText = () => {
     const { name, phone, service, message } = form;
-    let text = `${t.wa.servicePrefix}`;
-    text += name ? ` ${name}:` : ":";
+    let text = t.wa.formPrefix;
+    if (name) text += ` ${t.wa.formName} ${name}.`;
     if (service) text += ` ${service}.`;
     if (message) text += ` ${message}`;
     if (phone) text += ` (Tel: ${phone})`;
@@ -73,10 +73,16 @@ export default function Contacto() {
                 <span className="ca-icon"><IconWhatsApp /></span>
                 <div><strong>{c.waLabel}</strong><span>{WHATSAPP_DISPLAY}</span></div>
               </a>
-              <a href={MAPS_DIR} target="_blank" rel="noopener noreferrer" className="contact-action map" data-testid="contact-map">
-                <span className="ca-icon"><IconMapPin /></span>
-                <div><strong>{c.mapLabel}</strong><span>{ADDRESS}</span></div>
-              </a>
+              <div className="contact-mapbox" id="ubicacion" data-testid="contact-map">
+                <iframe src={MAPS_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Mapa de Laboratorios Horvath y Health Center" allowFullScreen />
+                <div className="cm-info">
+                  <span className="cm-address"><IconMapPin /> {ADDRESS}</span>
+                  <div className="cm-actions">
+                    <a href={MAPS_OPEN} target="_blank" rel="noopener noreferrer" className="btn btn-navy btn-sm" data-testid="contact-open-maps">{c.openMaps} <IconArrowUpRight /></a>
+                    <a href={MAPS_DIR} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm" data-testid="location-directions">{t.cta.directions}</a>
+                  </div>
+                </div>
+              </div>
 
               <div className="contact-hours">
                 <h4><IconClock /> {c.hoursTitle}</h4>
@@ -129,37 +135,6 @@ export default function Contacto() {
               </div>
               <p className="form-note">{c.note}</p>
             </form>
-          </div>
-        </div>
-      </section>
-
-      <section className="location section-pad" id="ubicacion" data-testid="location">
-        <div className="container">
-          <div className="section-head reveal">
-            <p className="eyebrow">{c.addressTitle}</p>
-            <h2>{c.locationTitle}</h2>
-            <p>{ADDRESS}</p>
-          </div>
-          <div className="location-wrap reveal">
-            <div className="location-map">
-              <iframe src={MAPS_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Mapa Laboratorios Horvath" />
-            </div>
-            <div className="location-card">
-              <div className="loc-row">
-                <span className="loc-icon"><IconMapPin /></span>
-                <div><h4>{c.addressTitle}</h4><p>{ADDRESS}</p></div>
-              </div>
-              <div className="loc-row">
-                <span className="loc-icon"><IconClock /></span>
-                <div>
-                  <h4>{c.hoursTitle}</h4>
-                  <p>{c.hours.map(([d, h]) => `${d}: ${h}`).join(" · ")}</p>
-                </div>
-              </div>
-              <a href={MAPS_DIR} target="_blank" rel="noopener noreferrer" className="btn btn-cyan" data-testid="location-directions">
-                {t.cta.directions} <IconArrowUpRight />
-              </a>
-            </div>
           </div>
         </div>
       </section>
