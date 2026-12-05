@@ -8,8 +8,7 @@ export const LAB_DISPLAY = "0984 736 008";
 // WhatsApp de consultas médicas (Horvath Health Center)
 export const CONSULTAS_DISPLAY = "0981 577 626";
 export const CONSULTAS_WA = "https://wa.me/595981577626";
-// NOTA: correo pendiente de confirmar con el cliente (placeholder).
-export const CONTACT_EMAIL = "info@laboratoriohorvath.com";
+export const CONTACT_EMAIL = "info@horvathcare.com";
 export const ADDRESS = "Av. Aviadores del Chaco 2530 casi San Blas, Asunción";
 export const MAPS_EMBED =
   "https://www.google.com/maps?q=Av.+Aviadores+del+Chaco+2530,+Asunci%C3%B3n,+Paraguay&output=embed";
@@ -397,7 +396,7 @@ export const PARTNERS = [
   ["centroadn", "Centro de ADN del Paraguay"],
 ];
 
-export const GALLERY_CDN = "https://laboratoriohorvath.com/wp-content/uploads/2026/03/";
+export const GALLERY_CDN = "/assets/galeria/";
 
 export const CATEGORY_LABEL = {
   instalaciones: "Nuestras Instalaciones",

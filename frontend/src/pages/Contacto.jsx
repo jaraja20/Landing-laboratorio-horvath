@@ -73,6 +73,10 @@ export default function Contacto() {
                 <span className="ca-icon"><IconWhatsApp /></span>
                 <div><strong>{c.waLabel}</strong><span>{WHATSAPP_DISPLAY}</span></div>
               </a>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="contact-action map" data-testid="contact-email">
+                <span className="ca-icon"><IconMail /></span>
+                <div><strong>{c.mailLabel}</strong><span>{CONTACT_EMAIL}</span></div>
+              </a>
               <div className="contact-mapbox" id="ubicacion" data-testid="contact-map">
                 <iframe src={MAPS_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Mapa de Laboratorios Horvath y Health Center" allowFullScreen />
                 <div className="cm-info">

@@ -284,7 +284,7 @@ export const translations = {
 
     contacto: {
       title: "Estamos para ayudarte", sub: "Elegí el canal que prefieras. Vamos a responderte lo antes posible.",
-      callLabel: "Llamános", waLabel: "WhatsApp", mapLabel: "Cómo llegar",
+      callLabel: "Llamános", mailLabel: "Correo", waLabel: "WhatsApp", mapLabel: "Cómo llegar",
       hoursTitle: "Horario de atención",
       hours: [["Lunes a viernes", "6:30 – 18:00"], ["Sábados", "6:30 – 13:00"], ["Domingos", "Cerrado"]],
       openMaps: "Abrir en Google Maps", addressTitle: "Dirección", locationTitle: "Encontrános en Asunción",
@@ -582,7 +582,7 @@ export const translations = {
 
     contacto: {
       title: "We're here to help", sub: "Choose your preferred channel. We'll get back to you as soon as possible.",
-      callLabel: "Call us", waLabel: "WhatsApp", mapLabel: "Get directions",
+      callLabel: "Call us", mailLabel: "Email", waLabel: "WhatsApp", mapLabel: "Get directions",
       hoursTitle: "Opening hours",
       hours: [["Monday to Friday", "6:30 – 18:00"], ["Saturdays", "6:30 – 13:00"], ["Sundays", "Closed"]],
       openMaps: "Open in Google Maps", addressTitle: "Address", locationTitle: "Find us in Asunción",
